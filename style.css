@@ -150,3 +150,80 @@ body.has-entered>.topbar,body.has-entered>main,body.has-entered>.footer{opacity:
 @keyframes loader-spin{to{transform:rotate(360deg)}}@keyframes loader-blink{to{visibility:hidden}}@keyframes loader-pulse{50%{opacity:.4;box-shadow:0 0 3px #81dca9}}
 @media(max-width:650px){.loader-top{grid-template-columns:1fr 1fr}.loader-top>span:nth-child(2){display:none}.loader-index{font-size:7px}.loader-wordmark{font-size:clamp(4.8rem,21vw,8rem)}.loader-bottom{grid-template-columns:1fr 38px;row-gap:14px}.loader-progress{grid-column:1/2;grid-row:2}.loader-bottom strong{grid-column:2;grid-row:2}.loader-footnote{display:none}.loader-status{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.boot-screen{transition-duration:.01ms}.loader-orbit,.loader-caret,.loader-status-dot{animation:none!important}body.is-booting>.topbar,body.is-booting>main,body.is-booting>.footer{transform:none}}
+
+
+
+/* =========================================================
+   MOTION SYSTEM — LOKOU / INTERACTION PASS
+   ========================================================= */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+body{cursor:default}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+.reveal{will-change:opacity,transform;transition:opacity .9s var(--motion-ease),transform 1s var(--motion-ease),filter 1s var(--motion-ease);filter:blur(5px)}
+.reveal.is-visible{filter:blur(0)}
+.hero-content .reveal:nth-child(1){transition-delay:.04s}
+.hero-content .reveal:nth-child(2){transition-delay:.13s}
+.hero-content .reveal:nth-child(3){transition-delay:.22s}
+.hero-content .reveal:nth-child(4){transition-delay:.31s}
+.hero-content .reveal:nth-child(5){transition-delay:.4s}
+.hero-visual.reveal{transition-duration:1.25s}
+.section-kicker:after{content:"";display:block;width:0;height:1px;margin-top:12px;background:var(--blue);transition:width 1.2s var(--motion-ease)}
+.section-kicker.is-visible:after{width:100%}
+.project-card{position:relative;isolation:isolate;transform-style:preserve-3d;will-change:transform;transition:transform .55s var(--motion-ease),border-color .35s,box-shadow .45s}
+.project-card:before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(112,166,255,.16),transparent 62%);transition:opacity .35s}
+.project-card:hover:before{opacity:1}
+.project-art{overflow:hidden}
+.project-art:after{content:"";position:absolute;inset:-60% auto -60% -35%;width:25%;transform:rotate(22deg) translateX(-260%);background:linear-gradient(90deg,transparent,rgba(210,230,255,.13),transparent);transition:transform .9s var(--motion-ease);pointer-events:none}
+.project-card:hover .project-art:after{transform:rotate(22deg) translateX(760%)}
+.project-art>*{transition:transform .8s var(--motion-ease),filter .8s var(--motion-ease)}
+.project-card:hover .mind-symbol,.project-card:hover .aether-star,.project-card:hover .orbit-word{transform:scale(1.12) rotate(-5deg);filter:drop-shadow(0 0 25px rgba(108,156,255,.5))}
+.project-card:hover .aether-ring{transform:scale(1.12) rotate(22deg)}
+.project-card:hover .orbit-planet{transform:translate(12px,-10px) scale(1.18)}
+.division-row{position:relative;overflow:hidden}
+.division-row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--motion-ease)}
+.division-row:hover:before{transform:scaleY(1)}
+.division-arrow{display:inline-block;transition:transform .4s var(--motion-ease),color .3s}
+.division-row:hover .division-arrow{transform:translate(7px,-7px);color:var(--blue2)}
+.button{position:relative;overflow:hidden;isolation:isolate}
+.button:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25),transparent 70%);transform:translateX(-130%);transition:transform .7s var(--motion-ease)}
+.button:hover:before{transform:translateX(130%)}
+.text-link span,.top-cta span{display:inline-block;transition:transform .3s var(--motion-ease)}
+.text-link:hover span,.top-cta:hover span{transform:translate(3px,-3px)}
+.main-nav a{position:relative}
+.main-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--blue);transition:right .35s var(--motion-ease)}
+.main-nav a:hover:after{right:0}
+.brand-mark{transition:transform .7s var(--motion-ease),filter .5s}
+.brand:hover .brand-mark{transform:rotate(90deg) scale(1.08);filter:drop-shadow(0 0 9px rgba(108,156,255,.65))}
+.hero-title .outline-text{transition:color .5s,-webkit-text-stroke-color .5s}
+.hero-title:hover .outline-text{color:rgba(108,156,255,.13);-webkit-text-stroke-color:var(--blue)}
+.hero-grid{animation:grid-drift 28s linear infinite}
+.hero-backdrop{transform:scale(1.04);animation:backdrop-breathe 18s ease-in-out infinite alternate}
+.orb-one{animation:float 9s ease-in-out infinite,orb-rotate 34s linear infinite}
+.orb-two{animation:float 7s ease-in-out infinite reverse,orb-pulse 8s ease-in-out infinite}
+.contact-glow{animation:contact-drift 14s ease-in-out infinite alternate}
+.universe-stage{transition:transform .7s var(--motion-ease),border-color .5s,box-shadow .5s}
+.universe-stage:hover{border-color:rgba(126,177,255,.48);box-shadow:0 30px 100px rgba(0,0,0,.28),0 0 70px rgba(74,132,220,.1)}
+.universe-stage .emblem-system{transition:transform .5s var(--motion-ease)}
+.universe-stage:hover .emblem-glass{box-shadow:0 0 90px rgba(84,146,241,.28),inset 0 0 35px rgba(142,188,255,.15)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker i{display:inline-block;animation:star-turn 8s linear infinite}
+.scroll-cue span{animation:cue-drop 1.8s var(--motion-ease) infinite}
+.footer .social-links a{position:relative;transition:color .25s,transform .3s}
+.footer .social-links a:hover{transform:translateY(-3px);color:var(--blue2)}
+.footer-bottom a{transition:color .25s,letter-spacing .25s}
+.footer-bottom a:hover{color:var(--blue2);letter-spacing:.2em}
+.motion-cursor{position:fixed;z-index:80;top:0;left:0;width:22px;height:22px;border:1px solid rgba(147,190,255,.6);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .25s, width .25s,height .25s,background .25s;mix-blend-mode:screen}
+.motion-cursor.is-active{opacity:1}
+.motion-cursor.is-hovering{width:48px;height:48px;background:rgba(105,158,245,.08);border-color:rgba(167,202,255,.9)}
+.motion-cursor-dot{position:fixed;z-index:81;top:0;left:0;width:4px;height:4px;border-radius:50%;background:#b9d5ff;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+.motion-cursor-dot.is-active{opacity:1}
+@keyframes grid-drift{to{background-position:74px 74px}}
+@keyframes backdrop-breathe{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1%,1%,0)}}
+@keyframes orb-rotate{to{rotate:360deg}}
+@keyframes orb-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes contact-drift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(-8%,12%,0) scale(1.12)}}
+@keyframes star-turn{to{transform:rotate(360deg)}}
+@keyframes cue-drop{0%{transform:translateY(-5px);opacity:.35}55%{opacity:1}100%{transform:translateY(8px);opacity:.2}}
+@media(max-width:700px){.motion-cursor,.motion-cursor-dot{display:none}.project-card:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.motion-cursor,.motion-cursor-dot{display:none!important}.reveal{filter:none!important;will-change:auto}.hero-grid,.hero-backdrop,.orb-one,.orb-two,.contact-glow,.ticker i{animation:none!important}.project-card,.project-art:after,.division-row:before{transition:none!important}}
