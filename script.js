@@ -63,4 +63,22 @@
   } else {
     progressBars.forEach(bar => bar.style.width = bar.dataset.progress + "%");
   }
+
+  // Subtle pointer parallax for the LOKOU emblem.
+  const universe = document.getElementById("universe-stage");
+  const emblem = document.getElementById("emblem-system");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (universe && emblem && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    universe.addEventListener("pointermove", event => {
+      const bounds = universe.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      emblem.style.setProperty("--mx", (x * 12).toFixed(2) + "deg");
+      emblem.style.setProperty("--my", (y * -12).toFixed(2) + "deg");
+    });
+    universe.addEventListener("pointerleave", () => {
+      emblem.style.setProperty("--mx", "0deg");
+      emblem.style.setProperty("--my", "0deg");
+    });
+  }
 })();
