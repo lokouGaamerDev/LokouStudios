@@ -240,3 +240,10 @@ body{cursor:default}
   .footer .social-links{width:100%;gap:10px;margin:26px 0 36px}
   .footer .social-links a{flex:1 1 calc(50% - 10px);min-width:0;padding:15px 10px;font-size:11px}
 }
+
+
+/* Tiny hidden-in-plain-sight greeting */
+.hello-easter-egg{position:absolute;z-index:4;top:105px;right:var(--gutter);display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid rgba(126,224,164,.16);border-radius:3px;background:rgba(8,15,17,.38);color:rgba(198,216,207,.62);font:9px var(--mono);letter-spacing:.04em;opacity:.72;transition:opacity .25s,border-color .25s}
+.hello-easter-egg span{width:6px;height:6px;flex:none;border-radius:50%;background:#7ee0a4;box-shadow:0 0 9px rgba(126,224,164,.65)}
+.hello-easter-egg:hover{opacity:1;border-color:rgba(126,224,164,.38)}
+@media(max-width:700px){.hello-easter-egg{top:94px;right:var(--gutter);font-size:8px}}
