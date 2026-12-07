@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211">
-  <script src="script.js?v=20261211" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261212">
+  <style>.morse-word{display:inline-block;transition:opacity .08s linear}.morse-word.is-off{opacity:0}@media(prefers-reduced-motion:reduce){.morse-word{opacity:1!important}}</style>
+  <script src="script.js?v=20261212" defer></script>
 </head>
 <body class="is-booting">
   <div class="boot-screen" id="boot-screen" role="status" aria-live="polite" aria-label="Loading LOKOU Studios">
@@ -56,7 +57,7 @@
       <div class="hero-orb orb-two" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="eyebrow reveal"><span class="live-dot"></span> INDEPENDENT CREATIVE STUDIO <span class="eyebrow-line"></span> EST. 2025</div>
-        <h1 class="hero-title reveal">A universe of<br><span class="outline-text">things being</span><br><span class="blue-text">built<span class="cursor-blink">_</span></span></h1>
+        <h1 class="hero-title reveal">A universe of<br><span class="outline-text morse-word" id="morse-word">things being</span><br><span class="blue-text">built<span class="cursor-blink">_</span></span></h1>
         <p class="hero-copy reveal">One studio. Different disciplines. An unreasonable number of ideas. We turn curiosity into things you can see, use, play and experience.</p>
         <div class="hero-actions reveal">
           <a class="button button-primary" href="#projects">Explore the work <span>↘</span></a>

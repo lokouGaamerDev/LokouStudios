@@ -180,4 +180,29 @@
     });
   });
 
+  // Morse-code signal: the words "things being" pulse LOKOU in standard timing.
+  const morseWord = document.getElementById("morse-word");
+  if (morseWord && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const code = [".-..", "---", "-.-", "---", "..-"];
+    const unit = 180;
+    const sequence = [];
+    code.forEach((letter, letterIndex) => {
+      [...letter].forEach((signal, signalIndex) => {
+        sequence.push({ visible: true, duration: signal === "." ? unit : unit * 3 });
+        const isLastSignal = signalIndex === letter.length - 1;
+        sequence.push({ visible: false, duration: isLastSignal ? (letterIndex === code.length - 1 ? 0 : unit * 3) : unit });
+      });
+    });
+    sequence.push({ visible: false, duration: unit * 7 });
+
+    let step = 0;
+    const playMorse = () => {
+      const current = sequence[step];
+      morseWord.classList.toggle("is-off", !current.visible);
+      step = (step + 1) % sequence.length;
+      window.setTimeout(playMorse, current.duration);
+    };
+    playMorse();
+  }
+
 })();
