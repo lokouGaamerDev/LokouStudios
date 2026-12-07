@@ -218,3 +218,25 @@ body{cursor:default}
 @keyframes cue-drop{0%{transform:translateY(-5px);opacity:.35}55%{opacity:1}100%{transform:translateY(8px);opacity:.2}}
 @media(max-width:700px){.motion-cursor,.motion-cursor-dot{display:none}.project-card:hover{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.motion-cursor,.motion-cursor-dot{display:none!important}.hero-grid,.hero-backdrop,.orb-one,.orb-two,.contact-glow,.ticker i{animation:none!important}.project-card,.project-art:after,.division-row:before{transition:none!important}}
+
+/* Larger, more noticeable footer social links */
+.footer .social-links{gap:14px;margin:32px 0 48px}
+.footer .social-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:132px;padding:15px 20px;
+  border:1px solid rgba(130,164,220,.28);
+  background:linear-gradient(145deg,rgba(28,46,74,.55),rgba(11,18,30,.72));
+  color:#dce7f8;font:600 12px var(--mono);letter-spacing:.06em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  transition:color .22s,border-color .22s,background .22s,transform .22s,box-shadow .22s;
+}
+.footer .social-links a:hover{
+  color:#fff;border-color:var(--blue2);
+  background:linear-gradient(145deg,rgba(55,91,145,.5),rgba(16,28,47,.9));
+  transform:translateY(-4px);
+  box-shadow:0 10px 28px rgba(67,123,210,.16),0 0 0 1px rgba(116,163,238,.1);
+}
+@media(max-width:700px){
+  .footer .social-links{width:100%;gap:10px;margin:26px 0 36px}
+  .footer .social-links a{flex:1 1 calc(50% - 10px);min-width:0;padding:15px 10px;font-size:11px}
+}
