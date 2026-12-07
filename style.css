@@ -259,3 +259,19 @@ body{cursor:default}
 @keyframes mind-grid-drift{from{background-position:0 0}to{background-position:56px 56px}}
 @keyframes mind-mark-glow{0%,100%{filter:drop-shadow(0 0 12px rgba(108,156,255,.22))}50%{filter:drop-shadow(0 0 30px rgba(108,156,255,.72))}}
 @media(prefers-reduced-motion:reduce){.art-mind:before,.art-mind .art-grid,.art-mind .mind-symbol{animation:none!important}}
+
+
+/* Keep the Mind Student Education mark visible during card hover */
+.project-card:hover .art-mind .mind-symbol,
+.project-card:focus-within .art-mind .mind-symbol{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:#dceaff!important;-webkit-text-fill-color:#dceaff!important;
+  transform:translateX(-8px) scale(1.08)!important;
+  filter:drop-shadow(0 0 28px rgba(108,156,255,.72))!important;
+  text-shadow:0 0 55px rgba(108,156,255,.8)!important;
+  z-index:5!important;mix-blend-mode:normal!important;
+}
+.project-card:hover .art-mind .mind-symbol span,
+.project-card:focus-within .art-mind .mind-symbol span{
+  color:var(--blue)!important;-webkit-text-fill-color:var(--blue)!important;opacity:1!important;visibility:visible!important;
+}
