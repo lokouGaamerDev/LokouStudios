@@ -13,7 +13,25 @@
   <link rel="stylesheet" href="style.css?v=20261208">
   <script src="script.js?v=20261208" defer></script>
 </head>
-<body>
+<body class="is-booting">
+  <div class="boot-screen" id="boot-screen" role="status" aria-live="polite" aria-label="LOKOU system initialization">
+    <div class="boot-grain" aria-hidden="true"></div>
+    <div class="boot-top"><span><i></i> LOKOU SYSTEMS</span><span>BOOT SEQUENCE / 001</span></div>
+    <div class="boot-center">
+      <div class="boot-emblem"><img src="assets/icons/LOKOU1.png" alt=""></div>
+      <div class="boot-kicker">INDEPENDENT CREATIVE STUDIO <span>— INITIALIZING</span></div>
+      <h1 class="boot-hello" aria-label="Hello world"><span>HELLO</span><span class="boot-world">WORLD<span class="boot-cursor">_</span></span></h1>
+      <div class="boot-terminal" aria-hidden="true">
+        <p><span class="terminal-prompt">root@lokou:~$</span> ./initialize_universe.sh</p>
+        <p class="terminal-line terminal-line-one">[ OK ] Loading creative modules...</p>
+        <p class="terminal-line terminal-line-two">[ OK ] Connecting ideas to systems...</p>
+        <p class="terminal-line terminal-line-three">[ OK ] Preparing new possibilities...</p>
+      </div>
+    </div>
+    <div class="boot-bottom"><div class="boot-progress-wrap"><div class="boot-progress-label"><span>BUILDING THE UNIVERSE</span><strong id="boot-percent">00%</strong></div><div class="boot-progress-track"><span id="boot-progress"></span></div></div><span class="boot-coord">22° 34' N / 88° 22' E</span></div>
+    <button class="boot-skip" id="boot-skip" type="button">SKIP INTRO ↗</button>
+  </div>
+  <noscript><style>.boot-screen{display:none!important}</style></noscript>
   <div class="noise" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
