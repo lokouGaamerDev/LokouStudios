@@ -247,3 +247,15 @@ body{cursor:default}
 .hello-easter-egg span{width:6px;height:6px;flex:none;border-radius:50%;background:#7ee0a4;box-shadow:0 0 9px rgba(126,224,164,.65)}
 .hello-easter-egg:hover{opacity:1;border-color:rgba(126,224,164,.38)}
 @media(max-width:700px){.hello-easter-egg{top:94px;right:var(--gutter);font-size:8px}}
+
+
+/* MIND STUDENT EDUCATION — ARTWORK MOTION FIX */
+.art-mind{isolation:isolate}
+.art-mind:before{content:"";position:absolute;z-index:0;inset:12% 20%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,rgba(94,157,255,.24),rgba(49,103,185,.08) 42%,transparent 72%);filter:blur(12px);animation:mind-aura 4.8s ease-in-out infinite}
+.art-mind .art-grid{z-index:0;animation:mind-grid-drift 18s linear infinite}
+.art-mind .mind-symbol{position:relative;z-index:1;animation:mind-mark-glow 3.6s ease-in-out infinite}
+.art-mind .art-index,.art-mind .art-tag{z-index:2}
+@keyframes mind-aura{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes mind-grid-drift{from{background-position:0 0}to{background-position:56px 56px}}
+@keyframes mind-mark-glow{0%,100%{filter:drop-shadow(0 0 12px rgba(108,156,255,.22))}50%{filter:drop-shadow(0 0 30px rgba(108,156,255,.72))}}
+@media(prefers-reduced-motion:reduce){.art-mind:before,.art-mind .art-grid,.art-mind .mind-symbol{animation:none!important}}
