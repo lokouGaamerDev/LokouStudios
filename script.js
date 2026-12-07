@@ -124,4 +124,60 @@
       emblem.style.setProperty("--my", "0deg");
     });
   }
+
+  // Pointer-driven depth, card tilt and a restrained custom cursor.
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    const cursor = document.createElement("span");
+    const cursorDot = document.createElement("span");
+    cursor.className = "motion-cursor";
+    cursorDot.className = "motion-cursor-dot";
+    document.body.append(cursor, cursorDot);
+    let pointerX = -100, pointerY = -100;
+    window.addEventListener("pointermove", event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      cursor.style.left = pointerX + "px";
+      cursor.style.top = pointerY + "px";
+      cursorDot.style.left = pointerX + "px";
+      cursorDot.style.top = pointerY + "px";
+      cursor.classList.add("is-active");
+      cursorDot.classList.add("is-active");
+    }, { passive: true });
+    document.querySelectorAll("a,button,.project-card,.division-row").forEach(el => {
+      el.addEventListener("pointerenter", () => cursor.classList.add("is-hovering"));
+      el.addEventListener("pointerleave", () => cursor.classList.remove("is-hovering"));
+    });
+
+    document.querySelectorAll(".project-card").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--spot-x", (x * 100) + "%");
+        card.style.setProperty("--spot-y", (y * 100) + "%");
+        card.style.transform = "perspective(900px) rotateX(" + ((.5-y)*5).toFixed(2) + "deg) rotateY(" + ((x-.5)*6).toFixed(2) + "deg) translateY(-7px)";
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+
+    const hero = document.querySelector(".hero");
+    const heroContent = document.querySelector(".hero-content");
+    if (hero && heroContent) {
+      hero.addEventListener("pointermove", event => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        heroContent.style.transform = "translate3d(" + (x * -7).toFixed(1) + "px," + (y * -5).toFixed(1) + "px,0)";
+      });
+      hero.addEventListener("pointerleave", () => { heroContent.style.transform = ""; });
+    }
+  }
+
+  // Give repeated reveal elements a deliberate cascading entrance.
+  document.querySelectorAll(".project-grid,.division-list,.about-layout").forEach(group => {
+    [...group.querySelectorAll(":scope > .reveal, :scope > * > .reveal")].forEach((item, index) => {
+      item.style.transitionDelay = Math.min(index * 110, 440) + "ms";
+    });
+  });
+
 })();
