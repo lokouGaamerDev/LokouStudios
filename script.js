@@ -64,6 +64,46 @@
     progressBars.forEach(bar => bar.style.width = bar.dataset.progress + "%");
   }
 
+  // Hacker-style Hello World boot sequence.
+  const bootScreen = document.getElementById("boot-screen");
+  if (bootScreen) {
+    const progressBar = document.getElementById("boot-progress");
+    const progressLabel = document.getElementById("boot-percent");
+    const skipButton = document.getElementById("boot-skip");
+    const startedAt = performance.now();
+    const minimumDuration = 2450;
+    let progressValue = 0;
+    let finished = false;
+    let loadComplete = document.readyState === "complete";
+
+    const progressTimer = window.setInterval(() => {
+      if (finished) return;
+      const elapsed = performance.now() - startedAt;
+      const target = Math.min(96, Math.round((1 - Math.exp(-elapsed / 850)) * 100));
+      progressValue = Math.max(progressValue, target);
+      if (progressBar) progressBar.style.width = progressValue + "%";
+      if (progressLabel) progressLabel.textContent = String(progressValue).padStart(2, "0") + "%";
+      if (loadComplete && elapsed >= minimumDuration) finishBoot();
+    }, 35);
+
+    function finishBoot() {
+      if (finished) return;
+      finished = true;
+      window.clearInterval(progressTimer);
+      if (progressBar) progressBar.style.width = "100%";
+      if (progressLabel) progressLabel.textContent = "100%";
+      window.setTimeout(() => {
+        bootScreen.classList.add("is-exiting");
+        document.body.classList.remove("is-booting");
+        window.setTimeout(() => bootScreen.remove(), 800);
+      }, 180);
+    }
+
+    window.addEventListener("load", () => { loadComplete = true; }, { once: true });
+    window.setTimeout(finishBoot, 5500);
+    if (skipButton) skipButton.addEventListener("click", finishBoot);
+  }
+
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
   const emblem = document.getElementById("emblem-system");
