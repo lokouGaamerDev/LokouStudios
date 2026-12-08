@@ -232,3 +232,20 @@ body{cursor:default}
   transform:translateX(-8px)!important;
   filter:drop-shadow(0 0 26px rgba(108,156,255,.72))!important;
 }
+
+
+/* FINAL FIX: the top-left header logo must remain completely static on hover */
+.topbar .brand,
+.topbar .brand:hover,
+.topbar .brand:focus,
+.topbar .brand:active,
+.topbar .brand *,
+.topbar .brand:hover *,
+.topbar .brand-mark,
+.topbar .brand:hover .brand-mark {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
