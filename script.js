@@ -161,4 +161,47 @@
     playMorse();
   }
 
+
+  // Public work gallery: images added to assets/showcase in GitHub appear automatically.
+  const showcaseGrid = document.getElementById("showcase-grid");
+  const showcaseCount = document.getElementById("showcase-count");
+  if (showcaseGrid) {
+    const imageExtensions = /\.(avif|gif|jpe?g|png|webp)$/i;
+    const galleryApi = "https://api.github.com/repos/lokouGaamerDev/LokouStudios/contents/assets/showcase?ref=main";
+    fetch(galleryApi, { headers: { Accept: "application/vnd.github+json" } })
+      .then(response => {
+        if (!response.ok) throw new Error("Gallery is not available yet");
+        return response.json();
+      })
+      .then(files => {
+        const images = files.filter(file => file.type === "file" && imageExtensions.test(file.name))
+          .sort((a, b) => a.name.localeCompare(b.name));
+        if (showcaseCount) showcaseCount.textContent = String(images.length).padStart(2, "0") + " ITEMS";
+        if (!images.length) return;
+        showcaseGrid.replaceChildren();
+        images.forEach((file, index) => {
+          const link = document.createElement("a");
+          link.className = "showcase-item";
+          link.href = file.html_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.animationDelay = Math.min(index * 70, 420) + "ms";
+          const img = document.createElement("img");
+          img.src = file.download_url;
+          img.alt = file.name.replace(imageExtensions, "").replace(/[-_]+/g, " ");
+          img.loading = index < 2 ? "eager" : "lazy";
+          img.decoding = "async";
+          const caption = document.createElement("figcaption");
+          caption.textContent = file.name.replace(imageExtensions, "").replace(/[-_]+/g, " ").toUpperCase();
+          link.append(img, caption);
+          showcaseGrid.append(link);
+        });
+      })
+      .catch(() => {
+        if (showcaseCount) showcaseCount.textContent = "GALLERY";
+        const message = showcaseGrid.querySelector(".showcase-empty > span:last-child");
+        if (message) message.textContent = "The gallery will appear once the showcase folder is available on GitHub.";
+      });
+  }
+
 })();
