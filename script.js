@@ -63,48 +63,6 @@
   } else {
     progressBars.forEach(bar => bar.style.width = bar.dataset.progress + "%");
   }
-  const bootScreen = document.getElementById("boot-screen");
-  if (bootScreen) {
-    const progressBar = document.getElementById("boot-progress");
-    const progressLabel = document.getElementById("boot-percent");
-    const statusLabel = document.getElementById("loader-status");
-    const startedAt = performance.now();
-    const minimumDuration = 1900;
-    let loadComplete = document.readyState === "complete";
-    let finished = false;
-    let progressValue = 0;
-
-    const progressTimer = window.setInterval(() => {
-      if (finished) return;
-      const elapsed = performance.now() - startedAt;
-      const ceiling = loadComplete ? 97 : 88;
-      const target = Math.min(ceiling, Math.round((1 - Math.exp(-elapsed / 720)) * 100));
-      progressValue = Math.max(progressValue, target);
-      if (progressBar) progressBar.style.width = progressValue + "%";
-      if (progressLabel) progressLabel.textContent = String(progressValue).padStart(2, "0");
-      if (statusLabel && progressValue > 68) statusLabel.textContent = "FINALISING EXPERIENCE";
-      if (loadComplete && elapsed >= minimumDuration) finishBoot();
-    }, 30);
-
-    function finishBoot() {
-      if (finished) return;
-      finished = true;
-      window.clearInterval(progressTimer);
-      if (progressBar) progressBar.style.width = "100%";
-      if (progressLabel) progressLabel.textContent = "100";
-      if (statusLabel) statusLabel.textContent = "WELCOME TO LOKOU";
-      window.setTimeout(() => {
-        bootScreen.classList.add("is-exiting");
-        document.body.classList.remove("is-booting");
-        document.body.classList.add("has-entered");
-        window.setTimeout(() => bootScreen.remove(), 1450);
-      }, 220);
-    }
-
-    window.addEventListener("load", () => { loadComplete = true; }, { once: true });
-    window.setTimeout(() => { loadComplete = true; finishBoot(); }, 6500);
-  }
-
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
   const emblem = document.getElementById("emblem-system");
