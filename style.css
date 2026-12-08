@@ -147,8 +147,8 @@ body{cursor:default}
 .main-nav a{position:relative}
 .main-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--blue);transition:right .35s var(--motion-ease)}
 .main-nav a:hover:after{right:0}
-.brand-mark{transition:transform .7s var(--motion-ease),filter .5s}
-.brand:hover .brand-mark{transform:rotate(90deg) scale(1.08);filter:drop-shadow(0 0 9px rgba(108,156,255,.65))}
+.brand-mark{transition:none!important;transform:none!important;filter:none!important}
+.brand:hover .brand-mark{transform:none!important;filter:none!important}
 .hero-title .outline-text{transition:color .5s,-webkit-text-stroke-color .5s}
 .hero-title:hover .outline-text{color:rgba(108,156,255,.13);-webkit-text-stroke-color:var(--blue)}
 .hero-grid{animation:grid-drift 28s linear infinite}
@@ -159,7 +159,7 @@ body{cursor:default}
 .universe-stage{transition:transform .7s var(--motion-ease),border-color .5s,box-shadow .5s}
 .universe-stage:hover{border-color:rgba(126,177,255,.48);box-shadow:0 30px 100px rgba(0,0,0,.28),0 0 70px rgba(74,132,220,.1)}
 .universe-stage .emblem-system{transition:transform .5s var(--motion-ease)}
-.universe-stage:hover .emblem-glass{box-shadow:0 0 90px rgba(84,146,241,.28),inset 0 0 35px rgba(142,188,255,.15)}
+.universe-stage:hover .emblem-glass{box-shadow:0 0 60px rgba(84,146,241,.17),inset 0 0 28px rgba(142,188,255,.1)}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker i{display:inline-block;animation:star-turn 8s linear infinite}
 .scroll-cue span{animation:cue-drop 1.8s var(--motion-ease) infinite}
