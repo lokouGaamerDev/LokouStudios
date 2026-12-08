@@ -63,8 +63,6 @@
   } else {
     progressBars.forEach(bar => bar.style.width = bar.dataset.progress + "%");
   }
-
-  // Cinematic studio preloader: progress resolves into a continuous page reveal.
   const bootScreen = document.getElementById("boot-screen");
   if (bootScreen) {
     const progressBar = document.getElementById("boot-progress");
