@@ -175,8 +175,32 @@
     const progressBar = document.getElementById("carousel-progress");
     let slides = [];
     let active = 0;
-    let timer = null;
     const duration = 6000;
+    let progressRun = 0;
+    const advanceSlide = () => {
+      if (slides.length < 2) return;
+      active = (active + 1) % slides.length;
+      render();
+      startProgress();
+    };
+    const startProgress = () => {
+      progressRun += 1;
+      const run = progressRun;
+      if (!progressBar || slides.length < 2) return;
+      progressBar.style.animation = "none";
+      progressBar.style.width = "0%";
+      void progressBar.offsetWidth;
+      progressBar.style.width = "";
+      progressBar.style.animation = "showcase-countdown " + duration + "ms linear forwards";
+      progressBar.dataset.run = String(run);
+    };
+    if (progressBar) {
+      progressBar.addEventListener("animationend", event => {
+        if (event.animationName === "showcase-countdown" &&
+            progressBar.dataset.run === String(progressRun) &&
+            !document.hidden) advanceSlide();
+      });
+    }
     const render = () => {
       const project = slides[active];
       const previousImage = carouselStage.querySelector(".carousel-image:not(.is-leaving)");
@@ -227,25 +251,6 @@
         button.setAttribute("aria-pressed", String(index === active));
       });
     };
-    const restartTimer = () => {
-      window.clearTimeout(timer);
-      if (progressBar) {
-        progressBar.style.transition = "none";
-        progressBar.style.width = "0%";
-        void progressBar.offsetWidth;
-        requestAnimationFrame(() => {
-          progressBar.style.transition = "width " + duration + "ms linear";
-          progressBar.style.width = "100%";
-        });
-      }
-      if (slides.length > 1) {
-        timer = window.setTimeout(() => {
-          active = (active + 1) % slides.length;
-          render();
-          restartTimer();
-        }, duration);
-      }
-    };
     fetch(manifestUrl + "?v=20261227", { cache: "no-store" })
       .then(response => { if (!response.ok) throw new Error("Showcase manifest unavailable"); return response.json(); })
       .then(data => {
@@ -264,14 +269,14 @@
           const caption = document.createElement("span");
           caption.textContent = project.title;
           button.append(thumb, caption);
-          button.addEventListener("click", () => { active = index; render(); restartTimer(); });
+          button.addEventListener("click", () => { active = index; render(); startProgress(); });
           thumbs.append(button);
         });
-        document.getElementById("carousel-prev").addEventListener("click", () => { active = (active - 1 + slides.length) % slides.length; render(); restartTimer(); });
-        document.getElementById("carousel-next").addEventListener("click", () => { active = (active + 1) % slides.length; render(); restartTimer(); });
+        document.getElementById("carousel-prev").addEventListener("click", () => { active = (active - 1 + slides.length) % slides.length; render(); startProgress(); });
+        document.getElementById("carousel-next").addEventListener("click", () => { active = (active + 1) % slides.length; render(); startProgress(); });
         render();
-        restartTimer();
-        document.addEventListener("visibilitychange", () => { if (document.hidden) window.clearTimeout(timer); else restartTimer(); });
+        startProgress();
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) startProgress(); });
       })
       .catch(() => {
         carouselStage.innerHTML = '<div class="carousel-loading">WORK SHOWCASE<span>THE PROJECT LIST COULD NOT BE LOADED — PLEASE TRY AGAIN SOON</span></div>';

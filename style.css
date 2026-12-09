@@ -322,7 +322,8 @@ body{cursor:default}
 .carousel-thumb img{width:42px;height:38px;flex:none;object-fit:cover}
 .carousel-thumb span{font:7px/1.4 var(--mono);letter-spacing:.03em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .carousel-progress{height:2px;margin-top:14px;background:rgba(128,157,201,.16);overflow:hidden}
-.carousel-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#477bd1,#a9caff);box-shadow:0 0 10px var(--blue)}
+.carousel-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#477bd1,#a9caff);box-shadow:0 0 10px var(--blue);animation:none}
+@keyframes showcase-countdown{from{width:0}to{width:100%}}
 @keyframes carousel-fade{from{opacity:.35;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
 @media(max-width:1000px){.work-carousel{width:100%}.carousel-stage{height:clamp(230px,43vw,340px)}}
 @media(max-width:700px){.work-carousel{padding:14px}.carousel-stage{height:clamp(220px,58vw,310px)}.carousel-thumbnails{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.carousel-thumb{padding:4px;gap:5px}.carousel-thumb img{width:32px;height:31px}.carousel-thumb span{font-size:6px}.carousel-image-shade{padding:17px}}
