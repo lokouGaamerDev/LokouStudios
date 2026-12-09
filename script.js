@@ -167,6 +167,8 @@
   if (carouselStage) {
     const manifestUrl = "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/manifest.json";
     const title = document.getElementById("carousel-title");
+    const description = document.getElementById("carousel-description");
+    const projectLink = document.getElementById("carousel-project-link");
     const kicker = document.getElementById("carousel-kicker");
     const counter = document.getElementById("carousel-counter");
     const thumbs = document.getElementById("carousel-thumbnails");
@@ -195,6 +197,9 @@
       overlay.append(tag, name);
       carouselStage.replaceChildren(img, overlay);
       title.textContent = project.title;
+      description.textContent = project.description || "";
+      projectLink.hidden = !project.url;
+      if (project.url) projectLink.href = project.url;
       kicker.textContent = "FEATURED WORK / " + String(active + 1).padStart(3, "0");
       counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
       [...thumbs.children].forEach((button, index) => {

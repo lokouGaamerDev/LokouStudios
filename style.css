@@ -324,3 +324,7 @@ body{cursor:default}
 @media(max-width:700px){.work-carousel{padding:14px}.carousel-stage{height:clamp(220px,58vw,310px)}.carousel-thumbnails{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.carousel-thumb{padding:4px;gap:5px}.carousel-thumb img{width:32px;height:31px}.carousel-thumb span{font-size:6px}.carousel-image-shade{padding:17px}}
 @media(prefers-reduced-motion:reduce){.carousel-image{animation:none!important}}
 
+
+.carousel-description{margin:6px 0 0;color:#9cacc5;font-size:11px;line-height:1.6;max-width:440px}
+.carousel-project-link{display:inline-block;margin-top:9px;color:#a9caff;font:8px var(--mono);letter-spacing:.13em;text-decoration:none}
+.carousel-project-link:hover{color:#fff}
