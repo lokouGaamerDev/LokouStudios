@@ -98,53 +98,63 @@
     revealItems.forEach(item => item.classList.add("is-visible"));
   }
 
-  const progressTracks = document.querySelectorAll(".progress-track");
+  // Animate each project bar when its full project card enters the viewport.
+  const progressCards = document.querySelectorAll(".project-card");
   const reduceProgressMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const animateProgressTrack = track => {
-    const bar = track.querySelector("span[data-progress]");
-    const counter = track.previousElementSibling?.querySelector("[data-progress-count]");
+  const animateProgressCard = card => {
+    const track = card.querySelector(".progress-track");
+    const bar = track?.querySelector("span[data-progress]");
+    const counter = track?.previousElementSibling?.querySelector("[data-progress-count]");
     if (!bar || bar.dataset.animated === "true") return;
     bar.dataset.animated = "true";
     const target = Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0));
     const initialText = counter?.textContent.trim() || "";
-    const padded = /^0\d/.test(initialText);
+    const padded = /^0\\d/.test(initialText);
+    const formatValue = value => (padded ? String(value).padStart(2, "0") : String(value)) + "%";
     if (reduceProgressMotion) {
       bar.style.width = target + "%";
-      if (counter) counter.textContent = (padded ? String(target).padStart(2, "0") : String(target)) + "%";
+      if (counter) counter.textContent = formatValue(target);
+      bar.classList.add("is-animated");
       return;
     }
     const duration = 2400;
-    const start = performance.now();
+    const startTime = performance.now();
     const tick = now => {
-      const linear = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - linear, 3);
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
       const value = target * eased;
       bar.style.width = value + "%";
-      if (counter) {
-        const shown = Math.min(target, Math.floor(value));
-        counter.textContent = (padded ? String(shown).padStart(2, "0") : String(shown)) + "%";
-      }
-      if (linear < 1) {
-        requestAnimationFrame(tick);
-      } else {
+      if (counter) counter.textContent = formatValue(Math.min(target, Math.floor(value)));
+      if (progress < 1) requestAnimationFrame(tick);
+      else {
         bar.style.width = target + "%";
-        if (counter) counter.textContent = (padded ? String(target).padStart(2, "0") : String(target)) + "%";
+        if (counter) counter.textContent = formatValue(target);
         bar.classList.add("is-animated");
       }
     };
     requestAnimationFrame(tick);
   };
+
   if ("IntersectionObserver" in window) {
-    const barObserver = new IntersectionObserver((entries, observer) => {
+    const progressObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        animateProgressTrack(entry.target);
+        animateProgressCard(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -20px 0px" });
-    progressTracks.forEach(track => barObserver.observe(track));
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    progressCards.forEach(card => progressObserver.observe(card));
   } else {
-    progressTracks.forEach(animateProgressTrack);
+    const checkProgressCards = () => {
+      progressCards.forEach(card => {
+        if (card.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          animateProgressCard(card);
+        }
+      });
+    };
+    window.addEventListener("scroll", checkProgressCards, { passive: true });
+    window.addEventListener("resize", checkProgressCards);
+    checkProgressCards();
   }
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
