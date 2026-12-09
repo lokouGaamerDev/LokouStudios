@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261232">
+  <link rel="stylesheet" href="style.css?v=20261236">
   <style>.hero-title .morse-word{display:inline-block;transition:opacity 80ms linear!important}.hero-title .morse-word.is-off{opacity:0!important}@media(prefers-reduced-motion:reduce){.hero-title .morse-word{opacity:1!important;transition:none!important}}</style>
-  <script src="script.js?v=20261234" defer></script>
+  <script src="script.js?v=20261236" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -29,6 +29,16 @@
     <a class="top-cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lokoustudio%40gmail.com&amp;su=Hello%20LOKOU%20Studios" target="_blank" rel="noopener noreferrer">Let's build <span>↗</span></a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
+
+  <aside class="scroll-rail" aria-label="Page scroll control">
+    <span class="scroll-rail-label">SCROLL</span>
+    <div class="scroll-rail-track" id="scroll-rail-track">
+      <button class="scroll-rail-thumb" id="scroll-rail-thumb" type="button" aria-label="Scroll page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
+    </div>
+    <span class="scroll-rail-value" id="scroll-rail-value">00%</span>
+  </aside>
+  <div class="fixed-studio-tag" aria-hidden="true"><i></i><span>LOKOU / INDEPENDENT STUDIO</span></div>
+  <a class="back-to-top" href="#home" aria-label="Back to top">↑ <span>TOP</span></a>
 
   <main>
     <section class="hero" id="home">

@@ -12,6 +12,55 @@
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  // Custom, keyboard-accessible scroll rail. Native page scrolling remains intact.
+  const railTrack = document.getElementById("scroll-rail-track");
+  const railThumb = document.getElementById("scroll-rail-thumb");
+  const railValue = document.getElementById("scroll-rail-value");
+  if (railTrack && railThumb && railValue) {
+    let draggingRail = false;
+    const getScrollRange = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const updateRail = () => {
+      const range = getScrollRange();
+      const ratio = range ? window.scrollY / range : 0;
+      const travel = Math.max(0, railTrack.clientHeight - railThumb.offsetHeight);
+      railThumb.style.transform = "translateY(" + (ratio * travel) + "px)";
+      const percent = Math.round(ratio * 100);
+      railValue.textContent = String(percent).padStart(2, "0") + "%";
+      railThumb.setAttribute("aria-valuenow", String(percent));
+    };
+    const moveToPointer = clientY => {
+      const bounds = railTrack.getBoundingClientRect();
+      const travel = Math.max(1, bounds.height - railThumb.offsetHeight);
+      const offset = Math.min(travel, Math.max(0, clientY - bounds.top - railThumb.offsetHeight / 2));
+      window.scrollTo({ top: (offset / travel) * getScrollRange(), behavior: "auto" });
+    };
+    railTrack.addEventListener("pointerdown", event => {
+      draggingRail = true;
+      railTrack.setPointerCapture(event.pointerId);
+      moveToPointer(event.clientY);
+    });
+    railTrack.addEventListener("pointermove", event => {
+      if (draggingRail) moveToPointer(event.clientY);
+    });
+    railTrack.addEventListener("pointerup", () => { draggingRail = false; });
+    railTrack.addEventListener("pointercancel", () => { draggingRail = false; });
+    railThumb.addEventListener("keydown", event => {
+      const range = getScrollRange();
+      const step = Math.max(120, window.innerHeight * .12);
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") window.scrollBy({ top: step, behavior: "smooth" });
+      else if (event.key === "ArrowUp" || event.key === "ArrowLeft") window.scrollBy({ top: -step, behavior: "smooth" });
+      else if (event.key === "PageDown") window.scrollBy({ top: window.innerHeight * .8, behavior: "smooth" });
+      else if (event.key === "PageUp") window.scrollBy({ top: -window.innerHeight * .8, behavior: "smooth" });
+      else if (event.key === "Home") window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (event.key === "End") window.scrollTo({ top: range, behavior: "smooth" });
+      else return;
+      event.preventDefault();
+    });
+    window.addEventListener("scroll", updateRail, { passive: true });
+    window.addEventListener("resize", updateRail);
+    updateRail();
+  }
+
   const menuButton = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
   if (menuButton && nav) {
