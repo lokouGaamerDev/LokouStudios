@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224">
+  <link rel="stylesheet" href="style.css?v=20261225">
   <style>.hero-title .morse-word{display:inline-block;transition:opacity 80ms linear!important}.hero-title .morse-word.is-off{opacity:0!important}@media(prefers-reduced-motion:reduce){.hero-title .morse-word{opacity:1!important;transition:none!important}}</style>
-  <script src="script.js?v=20261224" defer></script>
+  <script src="script.js?v=20261225" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -48,14 +48,20 @@
         <div class="hero-meta reveal"><span>DESIGNING / BUILDING / EXPERIMENTING</span><span class="meta-index">[ 01 — 04 ]</span></div>
       </div>
       <div class="hero-visual reveal">
-        <section class="hero-showcase" aria-label="LOKOU work showcase">
-          <div class="showcase-topline"><span><i></i> LOKOU / SELECTED WORK</span><span>LIVE GALLERY</span></div>
-          <div class="showcase-heading"><span class="showcase-index">PORTFOLIO / 001</span><span class="showcase-count" id="showcase-count">LOADING</span></div>
-          <div class="showcase-grid" id="showcase-grid" aria-live="polite">
-            <div class="showcase-empty"><span class="showcase-empty-mark">＋</span><strong>Your work goes here.</strong><span>Upload images to the GitHub showcase folder and they’ll appear here automatically.</span></div>
+        <section class="work-carousel" aria-label="LOKOU selected work carousel">
+          <div class="carousel-topline"><span><i></i> LOKOU / SELECTED WORK</span><span id="carousel-counter">01 / 01</span></div>
+          <div class="carousel-stage" id="carousel-stage" aria-live="polite">
+            <div class="carousel-loading">LOADING SELECTED WORK<span>—</span></div>
           </div>
-          <div class="showcase-footer"><span>FIG. 001 / WORK IN PROGRESS</span><a href="https://github.com/lokouGaamerDev/LokouStudios/tree/main/assets/showcase" target="_blank" rel="noopener noreferrer">VIEW ALL WORK ↗</a></div>
-          <a class="showcase-upload" href="https://github.com/lokouGaamerDev/LokouStudios/upload/main/assets/showcase" target="_blank" rel="noopener noreferrer">＋ ADD YOUR WORK ON GITHUB</a>
+          <div class="carousel-bottom">
+            <div class="carousel-caption"><span class="carousel-kicker" id="carousel-kicker">PORTFOLIO / 001</span><strong id="carousel-title">A universe of work.</strong></div>
+            <div class="carousel-controls">
+              <button type="button" id="carousel-prev" aria-label="Previous project">←</button>
+              <button type="button" id="carousel-next" aria-label="Next project">→</button>
+            </div>
+          </div>
+          <div class="carousel-thumbnails" id="carousel-thumbnails" aria-label="Choose a project"></div>
+          <div class="carousel-progress"><span id="carousel-progress"></span></div>
         </section>
       </div>
       <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>

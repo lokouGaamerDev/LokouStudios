@@ -162,45 +162,92 @@
   }
 
 
-  // Public work gallery: images added to assets/showcase in GitHub appear automatically.
-  const showcaseGrid = document.getElementById("showcase-grid");
-  const showcaseCount = document.getElementById("showcase-count");
-  if (showcaseGrid) {
-    const imageExtensions = /\.(avif|gif|jpe?g|png|webp)$/i;
-    const galleryApi = "https://api.github.com/repos/lokouGaamerDev/LokouStudios/contents/assets/showcase?ref=main";
-    fetch(galleryApi, { headers: { Accept: "application/vnd.github+json" } })
-      .then(response => {
-        if (!response.ok) throw new Error("Gallery is not available yet");
-        return response.json();
-      })
+  // GitHub-backed featured-work carousel. New images in assets/showcase become slides.
+  const carouselStage = document.getElementById("carousel-stage");
+  if (carouselStage) {
+    const carouselApi = "https://api.github.com/repos/lokouGaamerDev/LokouStudios/contents/assets/showcase?ref=main";
+    const extensions = /\\.(avif|gif|jpe?g|png|webp)$/i;
+    const titleFromName = name => name.replace(extensions, "").replace(/[-_]+/g, " ").replace(/\\s+/g, " ").trim();
+    fetch(carouselApi, { headers: { Accept: "application/vnd.github+json" } })
+      .then(response => { if (!response.ok) throw new Error("Could not load work"); return response.json(); })
       .then(files => {
-        const images = files.filter(file => file.type === "file" && imageExtensions.test(file.name))
+        const slides = files.filter(file => file.type === "file" && extensions.test(file.name))
           .sort((a, b) => a.name.localeCompare(b.name));
-        if (showcaseCount) showcaseCount.textContent = String(images.length).padStart(2, "0") + " ITEMS";
-        if (!images.length) return;
-        showcaseGrid.replaceChildren();
-        images.forEach((file, index) => {
-          const link = document.createElement("a");
-          link.className = "showcase-item";
-          link.href = file.html_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.style.animationDelay = Math.min(index * 70, 420) + "ms";
+        if (!slides.length) {
+          carouselStage.innerHTML = '<div class="carousel-loading">YOUR NEXT PROJECT GOES HERE<span>ADD IMAGES TO THE GITHUB SHOWCASE FOLDER</span></div>';
+          return;
+        }
+        const title = document.getElementById("carousel-title");
+        const kicker = document.getElementById("carousel-kicker");
+        const counter = document.getElementById("carousel-counter");
+        const thumbs = document.getElementById("carousel-thumbnails");
+        const progressBar = document.getElementById("carousel-progress");
+        let active = 0;
+        let timer = null;
+        let progressTimer = null;
+        const duration = 6000;
+        const render = () => {
+          const file = slides[active];
+          const label = titleFromName(file.name);
           const img = document.createElement("img");
+          img.className = "carousel-image";
           img.src = file.download_url;
-          img.alt = file.name.replace(imageExtensions, "").replace(/[-_]+/g, " ");
-          img.loading = index < 2 ? "eager" : "lazy";
+          img.alt = label;
+          img.fetchPriority = "high";
           img.decoding = "async";
-          const caption = document.createElement("figcaption");
-          caption.textContent = file.name.replace(imageExtensions, "").replace(/[-_]+/g, " ").toUpperCase();
-          link.append(img, caption);
-          showcaseGrid.append(link);
+          const overlay = document.createElement("div");
+          overlay.className = "carousel-image-shade";
+          const tag = document.createElement("span");
+          tag.textContent = "LOKOU / PROJECT " + String(active + 1).padStart(2, "0");
+          const name = document.createElement("strong");
+          name.textContent = label;
+          overlay.append(tag, name);
+          carouselStage.replaceChildren(img, overlay);
+          title.textContent = label;
+          kicker.textContent = "FEATURED WORK / " + String(active + 1).padStart(3, "0");
+          counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+          [...thumbs.children].forEach((button, index) => {
+            button.classList.toggle("is-active", index === active);
+            button.setAttribute("aria-pressed", String(index === active));
+          });
+        };
+        const restartTimer = () => {
+          window.clearInterval(timer);
+          window.clearInterval(progressTimer);
+          progressBar.style.transition = "none";
+          progressBar.style.width = "0%";
+          requestAnimationFrame(() => {
+            progressBar.style.transition = "width " + duration + "ms linear";
+            progressBar.style.width = "100%";
+          });
+          if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            timer = window.setTimeout(() => { active = (active + 1) % slides.length; render(); restartTimer(); }, duration);
+          }
+        };
+        slides.forEach((file, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "carousel-thumb";
+          button.setAttribute("aria-label", "Show " + titleFromName(file.name));
+          button.setAttribute("aria-pressed", "false");
+          const thumb = document.createElement("img");
+          thumb.src = file.download_url;
+          thumb.alt = "";
+          thumb.loading = "lazy";
+          const caption = document.createElement("span");
+          caption.textContent = titleFromName(file.name);
+          button.append(thumb, caption);
+          button.addEventListener("click", () => { active = index; render(); restartTimer(); });
+          thumbs.append(button);
         });
+        document.getElementById("carousel-prev").addEventListener("click", () => { active = (active - 1 + slides.length) % slides.length; render(); restartTimer(); });
+        document.getElementById("carousel-next").addEventListener("click", () => { active = (active + 1) % slides.length; render(); restartTimer(); });
+        render();
+        restartTimer();
+        document.addEventListener("visibilitychange", () => { if (document.hidden) window.clearTimeout(timer); else restartTimer(); });
       })
       .catch(() => {
-        if (showcaseCount) showcaseCount.textContent = "GALLERY";
-        const message = showcaseGrid.querySelector(".showcase-empty > span:last-child");
-        if (message) message.textContent = "The gallery will appear once the showcase folder is available on GitHub.";
+        carouselStage.innerHTML = '<div class="carousel-loading">WORK SHOWCASE<span>IMAGES WILL APPEAR HERE WHEN GITHUB IS AVAILABLE</span></div>';
       });
   }
 
