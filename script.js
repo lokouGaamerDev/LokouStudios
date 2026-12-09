@@ -98,40 +98,49 @@
     revealItems.forEach(item => item.classList.add("is-visible"));
   }
 
-  // Animate each project bar when its full project card enters the viewport.
+  // Animate each project bar and its percentage together when the card enters view.
   const progressCards = document.querySelectorAll(".project-card");
   const reduceProgressMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const animateProgressCard = card => {
-    const track = card.querySelector(".progress-track");
-    const bar = track?.querySelector("span[data-progress]");
-    const counter = track?.previousElementSibling?.querySelector("[data-progress-count]");
+    const bar = card.querySelector(".progress-track [data-progress]");
+    const counter = card.querySelector(".progress-meta [data-progress-count]");
     if (!bar || bar.dataset.animated === "true") return;
+
     bar.dataset.animated = "true";
     const target = Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0));
-    const initialText = counter?.textContent.trim() || "";
-    const padded = /^0\\d/.test(initialText);
-    const formatValue = value => (padded ? String(value).padStart(2, "0") : String(value)) + "%";
+    const padded = /^0\\d/.test(counter?.textContent.trim() || "");
+
+    const formatValue = value =>
+      (padded ? String(value).padStart(2, "0") : String(value)) + "%";
+
     if (reduceProgressMotion) {
       bar.style.width = target + "%";
       if (counter) counter.textContent = formatValue(target);
       bar.classList.add("is-animated");
       return;
     }
-    const duration = 2400;
+
+    const duration = 2600;
     const startTime = performance.now();
+
     const tick = now => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const elapsed = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
       const value = target * eased;
+
       bar.style.width = value + "%";
-      if (counter) counter.textContent = formatValue(Math.min(target, Math.floor(value)));
-      if (progress < 1) requestAnimationFrame(tick);
-      else {
+      if (counter) counter.textContent = formatValue(Math.floor(value));
+
+      if (elapsed < 1) {
+        requestAnimationFrame(tick);
+      } else {
         bar.style.width = target + "%";
         if (counter) counter.textContent = formatValue(target);
         bar.classList.add("is-animated");
       }
     };
+
     requestAnimationFrame(tick);
   };
 
@@ -142,20 +151,23 @@
         animateProgressCard(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+
     progressCards.forEach(card => progressObserver.observe(card));
   } else {
     const checkProgressCards = () => {
       progressCards.forEach(card => {
-        if (card.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        if (card.getBoundingClientRect().top < window.innerHeight * 0.9) {
           animateProgressCard(card);
         }
       });
     };
+
     window.addEventListener("scroll", checkProgressCards, { passive: true });
     window.addEventListener("resize", checkProgressCards);
     checkProgressCards();
   }
+
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
   const emblem = document.getElementById("emblem-system");
