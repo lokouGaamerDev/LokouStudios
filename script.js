@@ -209,14 +209,17 @@
     };
     const restartTimer = () => {
       window.clearTimeout(timer);
-      progressBar.style.transition = "none";
-      progressBar.style.width = "0%";
-      requestAnimationFrame(() => {
-        progressBar.style.transition = "width " + duration + "ms linear";
-        progressBar.style.width = "100%";
-      });
+      if (progressBar) {
+        progressBar.style.animation = "none";
+        void progressBar.offsetWidth;
+        progressBar.style.animation = "carousel-countdown " + duration + "ms linear forwards";
+      }
       if (slides.length > 1) {
-        timer = window.setTimeout(() => { active = (active + 1) % slides.length; render(); restartTimer(); }, duration);
+        timer = window.setTimeout(() => {
+          active = (active + 1) % slides.length;
+          render();
+          restartTimer();
+        }, duration);
       }
     };
     fetch(manifestUrl + "?v=20261227", { cache: "no-store" })
