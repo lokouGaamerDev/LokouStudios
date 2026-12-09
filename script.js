@@ -166,8 +166,8 @@
   const carouselStage = document.getElementById("carousel-stage");
   if (carouselStage) {
     const carouselApi = "https://api.github.com/repos/lokouGaamerDev/LokouStudios/contents/assets/showcase?ref=main";
-    const extensions = /\\.(avif|gif|jpe?g|png|webp)$/i;
-    const titleFromName = name => name.replace(extensions, "").replace(/[-_]+/g, " ").replace(/\\s+/g, " ").trim();
+    const extensions = /\.(avif|gif|jpe?g|png|webp)$/i;
+    const titleFromName = name => name.replace(extensions, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
     fetch(carouselApi, { headers: { Accept: "application/vnd.github+json" } })
       .then(response => { if (!response.ok) throw new Error("Could not load work"); return response.json(); })
       .then(files => {
