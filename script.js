@@ -179,23 +179,43 @@
     const duration = 6000;
     const render = () => {
       const project = slides[active];
+      const previousImage = carouselStage.querySelector(".carousel-image:not(.is-leaving)");
+      const previousShade = carouselStage.querySelector(".carousel-image-shade:not(.is-leaving)");
+      if (previousImage) previousImage.classList.add("is-leaving");
+      if (previousShade) previousShade.classList.add("is-leaving");
+
       const img = document.createElement("img");
-      img.className = "carousel-image";
+      img.className = "carousel-image is-entering";
       img.src = project.image;
       img.alt = project.title;
       img.fetchPriority = "high";
       img.decoding = "async";
       img.onerror = () => {
-        carouselStage.innerHTML = '<div class="carousel-loading">IMAGE COULD NOT LOAD<span>CHECK THE IMAGE PATH IN THE SHOWCASE MANIFEST</span></div>';
+        img.remove();
+        if (!carouselStage.querySelector(".carousel-image")) {
+          carouselStage.innerHTML = '<div class="carousel-loading">IMAGE COULD NOT LOAD<span>CHECK THE IMAGE PATH IN THE SHOWCASE MANIFEST</span></div>';
+        }
       };
+
       const overlay = document.createElement("div");
-      overlay.className = "carousel-image-shade";
+      overlay.className = "carousel-image-shade is-entering";
       const tag = document.createElement("span");
       tag.textContent = "LOKOU / PROJECT " + String(active + 1).padStart(2, "0");
       const name = document.createElement("strong");
       name.textContent = project.title;
       overlay.append(tag, name);
-      carouselStage.replaceChildren(img, overlay);
+      carouselStage.append(img, overlay);
+
+      requestAnimationFrame(() => {
+        img.classList.add("is-visible");
+        overlay.classList.add("is-visible");
+        img.classList.remove("is-entering");
+        overlay.classList.remove("is-entering");
+      });
+      window.setTimeout(() => {
+        carouselStage.querySelectorAll(".is-leaving").forEach(node => node.remove());
+      }, 650);
+
       title.textContent = project.title;
       description.textContent = project.description || "";
       projectLink.hidden = !project.url;
@@ -210,9 +230,13 @@
     const restartTimer = () => {
       window.clearTimeout(timer);
       if (progressBar) {
-        progressBar.style.animation = "none";
+        progressBar.style.transition = "none";
+        progressBar.style.width = "0%";
         void progressBar.offsetWidth;
-        progressBar.style.animation = "carousel-countdown " + duration + "ms linear forwards";
+        requestAnimationFrame(() => {
+          progressBar.style.transition = "width " + duration + "ms linear";
+          progressBar.style.width = "100%";
+        });
       }
       if (slides.length > 1) {
         timer = window.setTimeout(() => {
