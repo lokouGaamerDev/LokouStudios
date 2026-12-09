@@ -215,7 +215,7 @@
         progressBar.style.transition = "width " + duration + "ms linear";
         progressBar.style.width = "100%";
       });
-      if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (slides.length > 1) {
         timer = window.setTimeout(() => { active = (active + 1) % slides.length; render(); restartTimer(); }, duration);
       }
     };
