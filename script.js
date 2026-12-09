@@ -105,6 +105,7 @@
         if (!entry.isIntersecting) return;
         const bar = entry.target;
         bar.style.width = bar.dataset.progress + "%";
+        bar.classList.add("is-animated");
         observer.unobserve(bar);
       });
     }, { threshold: 0.5 });
