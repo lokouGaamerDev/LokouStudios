@@ -3,14 +3,14 @@
     {
       "title": "Biswarup Dey — Personal Portfolio",
       "description": "A personal portfolio introducing Biswarup, his interests in physics and astronomy, and his creative and technology work.",
-      "image": "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/biswarup-portfolio.jpg",
+      "image": "assets/showcase/biswarup-portfolio.jpg",
       "url": "https://lokougaamerdev.github.io/BiswarupDey/",
       "status": "Live"
     },
     {
       "title": "MIND Student Education",
       "description": "An ongoing EdTech platform designed to help students access study materials, practise with assessments, and track their academic progress.",
-      "image": "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/mind-student-education.jpg",
+      "image": "assets/showcase/mind-student-education.jpg",
       "url": "",
       "status": "In progress"
     }
