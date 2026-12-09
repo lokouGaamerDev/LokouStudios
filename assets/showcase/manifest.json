@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "title": "Biswarup Dey — Personal Portfolio",
+      "description": "A personal portfolio introducing Biswarup, his interests in physics and astronomy, and his creative and technology work.",
+      "image": "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/biswarup-portfolio.jpg",
+      "url": "https://lokougaamerdev.github.io/BiswarupDey/",
+      "status": "Live"
+    },
+    {
       "title": "Project Preview",
       "description": "A work-in-progress project from LOKOU Studios.",
       "image": "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/Screenshot%202026-10-12%20210801.png",
