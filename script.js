@@ -176,31 +176,22 @@
     let slides = [];
     let active = 0;
     const duration = 6000;
-    let progressRun = 0;
-    const advanceSlide = () => {
-      if (slides.length < 2) return;
-      active = (active + 1) % slides.length;
-      render();
-      startProgress();
-    };
+    let slideTimer = null;
     const startProgress = () => {
-      progressRun += 1;
-      const run = progressRun;
+      window.clearTimeout(slideTimer);
       if (!progressBar || slides.length < 2) return;
-      progressBar.style.animation = "none";
+      progressBar.style.transition = "none";
       progressBar.style.width = "0%";
       void progressBar.offsetWidth;
-      progressBar.style.width = "";
-      progressBar.style.animation = "showcase-countdown " + duration + "ms linear forwards";
-      progressBar.dataset.run = String(run);
+      progressBar.style.transition = "width " + duration + "ms linear";
+      progressBar.style.width = "100%";
+      slideTimer = window.setTimeout(() => {
+        if (document.hidden) return;
+        active = (active + 1) % slides.length;
+        render();
+        startProgress();
+      }, duration);
     };
-    if (progressBar) {
-      progressBar.addEventListener("animationend", event => {
-        if (event.animationName === "showcase-countdown" &&
-            progressBar.dataset.run === String(progressRun) &&
-            !document.hidden) advanceSlide();
-      });
-    }
     const render = () => {
       const project = slides[active];
       const previousImage = carouselStage.querySelector(".carousel-image:not(.is-leaving)");
