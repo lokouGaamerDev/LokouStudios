@@ -98,20 +98,28 @@
     revealItems.forEach(item => item.classList.add("is-visible"));
   }
 
-  const progressBars = document.querySelectorAll(".progress-track span[data-progress]");
+  const progressTracks = document.querySelectorAll(".progress-track");
+  const animateProgressTrack = track => {
+    const bar = track.querySelector("span[data-progress]");
+    if (!bar || bar.dataset.animated === "true") return;
+    bar.dataset.animated = "true";
+    // Start on the next frame so the browser can paint the zero-width state first.
+    requestAnimationFrame(() => {
+      bar.style.width = bar.dataset.progress + "%";
+      bar.classList.add("is-animated");
+    });
+  };
   if ("IntersectionObserver" in window) {
     const barObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const bar = entry.target;
-        bar.style.width = bar.dataset.progress + "%";
-        bar.classList.add("is-animated");
-        observer.unobserve(bar);
+        animateProgressTrack(entry.target);
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.5 });
-    progressBars.forEach(bar => barObserver.observe(bar));
+    }, { threshold: 0.15, rootMargin: "0px 0px -20px 0px" });
+    progressTracks.forEach(track => barObserver.observe(track));
   } else {
-    progressBars.forEach(bar => bar.style.width = bar.dataset.progress + "%");
+    progressTracks.forEach(animateProgressTrack);
   }
   // Subtle pointer parallax for the LOKOU emblem.
   const universe = document.getElementById("universe-stage");
