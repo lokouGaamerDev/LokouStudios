@@ -13,6 +13,13 @@
       "image": "assets/showcase/mind-student-education.png",
       "url": "",
       "status": "In progress"
+    },
+    {
+      "title": "Focus Ai",
+      "description": "A Ai powerd teacher assistant",
+      "image": "assets/showcase/focusai.png",
+      "url": "https://github.com/rajgirimandal/FOUCS-AI-",
+      "status": "Live"
     }
   ]
 }
