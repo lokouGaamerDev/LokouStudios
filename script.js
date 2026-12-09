@@ -162,80 +162,75 @@
   }
 
 
-  // GitHub-backed featured-work carousel. New images in assets/showcase become slides.
+  // Manifest-backed featured-work carousel (avoids GitHub folder API rate limits).
   const carouselStage = document.getElementById("carousel-stage");
   if (carouselStage) {
-    const carouselApi = "https://api.github.com/repos/lokouGaamerDev/LokouStudios/contents/assets/showcase?ref=main";
-    const extensions = /\.(avif|gif|jpe?g|png|webp)$/i;
-    const titleFromName = name => name.replace(extensions, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
-    fetch(carouselApi, { headers: { Accept: "application/vnd.github+json" } })
-      .then(response => { if (!response.ok) throw new Error("Could not load work"); return response.json(); })
-      .then(files => {
-        const slides = files.filter(file => file.type === "file" && extensions.test(file.name))
-          .sort((a, b) => a.name.localeCompare(b.name));
-        if (!slides.length) {
-          carouselStage.innerHTML = '<div class="carousel-loading">YOUR NEXT PROJECT GOES HERE<span>ADD IMAGES TO THE GITHUB SHOWCASE FOLDER</span></div>';
-          return;
-        }
-        const title = document.getElementById("carousel-title");
-        const kicker = document.getElementById("carousel-kicker");
-        const counter = document.getElementById("carousel-counter");
-        const thumbs = document.getElementById("carousel-thumbnails");
-        const progressBar = document.getElementById("carousel-progress");
-        let active = 0;
-        let timer = null;
-        let progressTimer = null;
-        const duration = 6000;
-        const render = () => {
-          const file = slides[active];
-          const label = titleFromName(file.name);
-          const img = document.createElement("img");
-          img.className = "carousel-image";
-          img.src = file.download_url;
-          img.alt = label;
-          img.fetchPriority = "high";
-          img.decoding = "async";
-          const overlay = document.createElement("div");
-          overlay.className = "carousel-image-shade";
-          const tag = document.createElement("span");
-          tag.textContent = "LOKOU / PROJECT " + String(active + 1).padStart(2, "0");
-          const name = document.createElement("strong");
-          name.textContent = label;
-          overlay.append(tag, name);
-          carouselStage.replaceChildren(img, overlay);
-          title.textContent = label;
-          kicker.textContent = "FEATURED WORK / " + String(active + 1).padStart(3, "0");
-          counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
-          [...thumbs.children].forEach((button, index) => {
-            button.classList.toggle("is-active", index === active);
-            button.setAttribute("aria-pressed", String(index === active));
-          });
-        };
-        const restartTimer = () => {
-          window.clearInterval(timer);
-          window.clearInterval(progressTimer);
-          progressBar.style.transition = "none";
-          progressBar.style.width = "0%";
-          requestAnimationFrame(() => {
-            progressBar.style.transition = "width " + duration + "ms linear";
-            progressBar.style.width = "100%";
-          });
-          if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            timer = window.setTimeout(() => { active = (active + 1) % slides.length; render(); restartTimer(); }, duration);
-          }
-        };
-        slides.forEach((file, index) => {
+    const manifestUrl = "https://raw.githubusercontent.com/lokouGaamerDev/LokouStudios/main/assets/showcase/manifest.json";
+    const title = document.getElementById("carousel-title");
+    const kicker = document.getElementById("carousel-kicker");
+    const counter = document.getElementById("carousel-counter");
+    const thumbs = document.getElementById("carousel-thumbnails");
+    const progressBar = document.getElementById("carousel-progress");
+    let slides = [];
+    let active = 0;
+    let timer = null;
+    const duration = 6000;
+    const render = () => {
+      const project = slides[active];
+      const img = document.createElement("img");
+      img.className = "carousel-image";
+      img.src = project.image;
+      img.alt = project.title;
+      img.fetchPriority = "high";
+      img.decoding = "async";
+      img.onerror = () => {
+        carouselStage.innerHTML = '<div class="carousel-loading">IMAGE COULD NOT LOAD<span>CHECK THE IMAGE PATH IN THE SHOWCASE MANIFEST</span></div>';
+      };
+      const overlay = document.createElement("div");
+      overlay.className = "carousel-image-shade";
+      const tag = document.createElement("span");
+      tag.textContent = "LOKOU / PROJECT " + String(active + 1).padStart(2, "0");
+      const name = document.createElement("strong");
+      name.textContent = project.title;
+      overlay.append(tag, name);
+      carouselStage.replaceChildren(img, overlay);
+      title.textContent = project.title;
+      kicker.textContent = "FEATURED WORK / " + String(active + 1).padStart(3, "0");
+      counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      [...thumbs.children].forEach((button, index) => {
+        button.classList.toggle("is-active", index === active);
+        button.setAttribute("aria-pressed", String(index === active));
+      });
+    };
+    const restartTimer = () => {
+      window.clearTimeout(timer);
+      progressBar.style.transition = "none";
+      progressBar.style.width = "0%";
+      requestAnimationFrame(() => {
+        progressBar.style.transition = "width " + duration + "ms linear";
+        progressBar.style.width = "100%";
+      });
+      if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = window.setTimeout(() => { active = (active + 1) % slides.length; render(); restartTimer(); }, duration);
+      }
+    };
+    fetch(manifestUrl + "?v=20261227", { cache: "no-store" })
+      .then(response => { if (!response.ok) throw new Error("Showcase manifest unavailable"); return response.json(); })
+      .then(data => {
+        slides = Array.isArray(data.projects) ? data.projects.filter(project => project.image && project.title) : [];
+        if (!slides.length) throw new Error("No showcase projects configured");
+        slides.forEach((project, index) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "carousel-thumb";
-          button.setAttribute("aria-label", "Show " + titleFromName(file.name));
+          button.setAttribute("aria-label", "Show " + project.title);
           button.setAttribute("aria-pressed", "false");
           const thumb = document.createElement("img");
-          thumb.src = file.download_url;
+          thumb.src = project.image;
           thumb.alt = "";
           thumb.loading = "lazy";
           const caption = document.createElement("span");
-          caption.textContent = titleFromName(file.name);
+          caption.textContent = project.title;
           button.append(thumb, caption);
           button.addEventListener("click", () => { active = index; render(); restartTimer(); });
           thumbs.append(button);
@@ -247,7 +242,7 @@
         document.addEventListener("visibilitychange", () => { if (document.hidden) window.clearTimeout(timer); else restartTimer(); });
       })
       .catch(() => {
-        carouselStage.innerHTML = '<div class="carousel-loading">WORK SHOWCASE<span>IMAGES WILL APPEAR HERE WHEN GITHUB IS AVAILABLE</span></div>';
+        carouselStage.innerHTML = '<div class="carousel-loading">WORK SHOWCASE<span>THE PROJECT LIST COULD NOT BE LOADED — PLEASE TRY AGAIN SOON</span></div>';
       });
   }
 
