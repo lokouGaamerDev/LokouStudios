@@ -99,15 +99,40 @@
   }
 
   const progressTracks = document.querySelectorAll(".progress-track");
+  const reduceProgressMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const animateProgressTrack = track => {
     const bar = track.querySelector("span[data-progress]");
+    const counter = track.previousElementSibling?.querySelector("[data-progress-count]");
     if (!bar || bar.dataset.animated === "true") return;
     bar.dataset.animated = "true";
-    // Start on the next frame so the browser can paint the zero-width state first.
-    requestAnimationFrame(() => {
-      bar.style.width = bar.dataset.progress + "%";
-      bar.classList.add("is-animated");
-    });
+    const target = Math.max(0, Math.min(100, Number(bar.dataset.progress) || 0));
+    const initialText = counter?.textContent.trim() || "";
+    const padded = /^0\d/.test(initialText);
+    if (reduceProgressMotion) {
+      bar.style.width = target + "%";
+      if (counter) counter.textContent = (padded ? String(target).padStart(2, "0") : String(target)) + "%";
+      return;
+    }
+    const duration = 2400;
+    const start = performance.now();
+    const tick = now => {
+      const linear = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - linear, 3);
+      const value = target * eased;
+      bar.style.width = value + "%";
+      if (counter) {
+        const shown = Math.min(target, Math.floor(value));
+        counter.textContent = (padded ? String(shown).padStart(2, "0") : String(shown)) + "%";
+      }
+      if (linear < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        bar.style.width = target + "%";
+        if (counter) counter.textContent = (padded ? String(target).padStart(2, "0") : String(target)) + "%";
+        bar.classList.add("is-animated");
+      }
+    };
+    requestAnimationFrame(tick);
   };
   if ("IntersectionObserver" in window) {
     const barObserver = new IntersectionObserver((entries, observer) => {
