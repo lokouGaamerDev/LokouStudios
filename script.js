@@ -242,8 +242,19 @@
 
       title.textContent = project.title;
       description.textContent = project.description || "";
-      projectLink.hidden = !project.url;
-      if (project.url) projectLink.href = project.url;
+      if (project.url && project.url.trim()) {
+        projectLink.href = project.url;
+        projectLink.hidden = false;
+        projectLink.removeAttribute("aria-hidden");
+        projectLink.style.display = "";
+        projectLink.style.pointerEvents = "";
+      } else {
+        projectLink.hidden = true;
+        projectLink.removeAttribute("href");
+        projectLink.setAttribute("aria-hidden", "true");
+        projectLink.style.display = "none";
+        projectLink.style.pointerEvents = "none";
+      }
       kicker.textContent = "FEATURED WORK / " + String(active + 1).padStart(3, "0");
       counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
       [...thumbs.children].forEach((button, index) => {
